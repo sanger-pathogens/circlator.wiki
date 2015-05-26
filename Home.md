@@ -27,3 +27,5 @@ run
 and the results will be written to the directory (which must not already exist) `output_directory`. The final circularised FASTA file is called
 
     06.fixstart.fasta
+
+We recommend that the output assembly is corrected using [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst).
