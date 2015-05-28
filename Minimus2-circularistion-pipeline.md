@@ -8,6 +8,8 @@ Circlator comes with an option to circularise contigs using [this protocol from 
 
 3. We have found that minimus2 often crashes. When this happens, our implementation of the protocol simply keeps the original contig and moves on to the next contig to be circularised. This means that contigs are circularised whenever possible and it is not necesary for minimus2 to successfully run on all contigs to produce a result.
 
+4. It is up to the user to run [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst) after running the circularisation.
+
 # How to run
 
 It is assumed that `toAmos` and `minimus2` are in the user's path, which in reality means that [AMOS](http://sourceforge.net/projects/amos/) must be installed.
