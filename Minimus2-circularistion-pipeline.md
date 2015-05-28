@@ -8,6 +8,8 @@ Circlator comes with an option to circularise contigs using [this protocol from 
 
 # How to run
 
+It is assumed that `toAmos` and `minimus2` are in the user's path, which in reality means that [AMOS](http://sourceforge.net/projects/amos/) must be installed.
+
 Run the protocol with:
 
     circlator minimus2 input_assembly.fasta prefix_of_output_files
