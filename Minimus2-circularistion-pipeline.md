@@ -6,6 +6,8 @@ Circlator comes with an option to circularise contigs using [this protocol from 
 
 2. An attempt is made to circularise each contig individually, instead of in one run with all the contigs. Each contig is broken at its middle, to make two new contigs. These two contigs are input to minimus2. If minimus2 outputs a single contig, then that contig is kept and the two pieces are not used. Otherwise, the original contig (before being broken into two) is kept.
 
+3. We have found that minimus2 often crashes. When this happens, our implementation of the protocol simply keeps the original contig and moves on to the next contig to be circularised. This means that contigs are circularised whenever possible and it is not necesary for minimus2 to successfully run on all contigs to produce a result.
+
 # How to run
 
 It is assumed that `toAmos` and `minimus2` are in the user's path, which in reality means that [AMOS](http://sourceforge.net/projects/amos/) must be installed.
