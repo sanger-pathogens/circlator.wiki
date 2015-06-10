@@ -19,7 +19,9 @@ The installation installs a single script called `circlator`, which can be used 
 
 This is likely to be the most common way to use Circlator. The pipeline consists of several stages, each of which can be run individually, but they can all be run with a single call.
 
-Given an assembly `assembly.fasta` in FASTA format and corrected reads `reads.fastq` in FASTQ format (FASTA is also accepted),
+### PacBio data
+
+Given an assembly `assembly.fasta` in FASTA format and corrected PAcBio reads `reads.fastq` in FASTQ format (FASTA is also accepted),
 run
 
     circlator all assembly.fasta reads.fastq output_directory
@@ -28,4 +30,15 @@ and the results will be written to the directory (which must not already exist) 
 
     06.fixstart.fasta
 
-We recommend that the output assembly is corrected using [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst).
+### Nanopore data
+
+Currently, nanopore data is of worse quality than PacBio. The parameters must be relaxed a little to use
+nanopore reads because the defaults assume PacBio data. Run it like this:
+
+    circlator all --merge_min_id 85 --merge_breaklen 1000 assembly.fasta reads.fastq output_directory
+
+if you have corrected nanopore reads instead of corrected PacBio reads.
+
+### Polishing
+
+We recommend that the output assembly is polished using [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst) (or similar for nanpore data).
