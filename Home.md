@@ -19,10 +19,13 @@ The installation installs a single script called `circlator`, which can be used 
 
 This is likely to be the most common way to use Circlator. The pipeline consists of several stages, each of which can be run individually, but they can all be run with a single call.
 
+### Input files
+
+Circlator requires corrected reads in FASTA or FASTQ format (which can be gzipped) and an assembly in FASTA format. Common long read assemblers output the required files, as listed [[here|Input-files-for-circlator]].
+
 ### PacBio data
 
-Given an assembly `assembly.fasta` in FASTA format and corrected PAcBio reads `reads.fastq` in FASTQ format (FASTA is also accepted),
-run
+Given an assembly `assembly.fasta` in FASTA format and corrected PAcBio reads `reads.fastq` in FASTQ format, run
 
     circlator all assembly.fasta reads.fastq output_directory
 
