@@ -9,7 +9,7 @@ Any contigs that were identified as circular then have their start position chan
 
 # Installation
 
-Please see the [readme](https://github.com/sanger-pathogens/circlator) from the Circlator github repository for installation instructions.
+Please see the [Circlator website](http://sanger-pathogens.github.io/circlator/) for installation instructions.
 
 # Usage
 
