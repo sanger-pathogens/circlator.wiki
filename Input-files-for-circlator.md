@@ -9,6 +9,8 @@ Circlator requires corrected reads and assembled contigs as input. It has been r
 
 [1] These files can be downloaded from the Assembly subsection of the Data panel of the left hand sidebar when viewing RS_HGAP_Assembly data in SMRT Portal. Both files should be downloaded in fasta format.
 
+[[images/SMRTportal.png]]
+
 [2] Assuming that the option `-l lib` was used.
 
 [3] The filename is different for each run of SPRAI. YYYYMMDD and HHMMSS must be replaced with the date and time.
