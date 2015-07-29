@@ -44,4 +44,4 @@ if you have corrected nanopore reads instead of corrected PacBio reads.
 
 ### Polishing
 
-We recommend that the output assembly is polished using [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst) (or similar for nanpore data).
+We recommend that the output assembly is polished using [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst), or [Nanopolish](https://github.com/jts/nanopolish).
