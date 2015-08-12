@@ -1,6 +1,6 @@
 # Task: bam2reads
 
-This extract reads from a sorted by coordinate indexed BAM file, to be used for reassembly.
+This extracts reads from a sorted by coordinate indexed BAM file, to be used for reassembly.
 
 ## Usage and options
 
