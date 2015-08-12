@@ -13,35 +13,19 @@ Please see the [Circlator website](http://sanger-pathogens.github.io/circlator/)
 
 # Usage
 
-The installation installs a single script called `circlator`, which can be used to run several tasks. Run `circlator` with no options to list all the available tasks.
+For the impatient, read the [[brief instructions|Brief-instructions]].
 
-# Run the whole circularization pipeline
+The installation installs a single script called `circlator`, which can be used to run several tasks. Run `circlator` with no options to list all the available tasks. The tasks are:
+* all:        Run mapreads, bam2reads, assemble, merge, clean, fixstart
+* mapreads:   Map reads to assembly
+* bam2reads:  Make reads from mapping to be reassembled
+* assemble:   Run assembly using reads from bam2reads
+* merge:      Merge original assembly and new assembly made by assemble
+* clean:      Remove small and completely contained contigs from assembly
+* fixstart:   Change start position of circular sequences
+* minimus2:   Run the minimus2 based circularisation pipeline
+* get_dnaa:   Download file of dnaA genes
+* progcheck:  Checks dependencies are installed
+* version:    Print version and exit
 
-This is likely to be the most common way to use Circlator. The pipeline consists of several stages, each of which can be run individually, but they can all be run with a single call.
 
-### Input files
-
-Circlator requires corrected reads in FASTA or FASTQ format (which can be gzipped) and an assembly in FASTA format. Common long read assemblers output the required files, as listed [[here|Input-files-for-circlator]].
-
-### PacBio data
-
-Given an assembly `assembly.fasta` in FASTA format and corrected PAcBio reads `reads.fastq` in FASTQ format, run
-
-    circlator all assembly.fasta reads.fastq output_directory
-
-and the results will be written to the directory (which must not already exist) `output_directory`. The final circularized FASTA file is called
-
-    06.fixstart.fasta
-
-### Nanopore data
-
-Currently, nanopore data is of worse quality than PacBio. The parameters must be relaxed a little to use
-nanopore reads because the defaults assume PacBio data. Run it like this:
-
-    circlator all --merge_min_id 85 --merge_breaklen 1000 assembly.fasta reads.fastq output_directory
-
-if you have corrected nanopore reads instead of corrected PacBio reads.
-
-### Polishing
-
-We recommend that the output assembly is polished using [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst), or [Nanopolish](https://github.com/jts/nanopolish).
