@@ -23,7 +23,7 @@ The installation installs a single script called `circlator`, which can be used 
 * [[merge|Task:-merge]]:      merge original assembly and new assembly made by assemble
 * [[clean|Task:-clean]]: remove small and completely contained contigs from assembly
 * [[fixstart|Task:-fixstart]]:   change start position of circular sequences
-* [[minimus2|Task:-minimus2]]:   run the minimus2 based circularisation pipeline
+* [[minimus2|Minimus2-circularization-pipeline]]:   run the minimus2-based circularisation pipeline
 * [[get_dnaa|Task:-get_dnaa]]:   download file of dnaA genes
 * progcheck:  checks dependencies are installed
 * version:    print version and exit
