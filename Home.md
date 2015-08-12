@@ -16,16 +16,16 @@ Please see the [Circlator website](http://sanger-pathogens.github.io/circlator/)
 For the impatient, read the [[brief instructions|Brief-instructions]].
 
 The installation installs a single script called `circlator`, which can be used to run several tasks. Run `circlator` with no options to list all the available tasks. The tasks are:
-* all:        Run mapreads, bam2reads, assemble, merge, clean, fixstart
-* mapreads:   Map reads to assembly
-* bam2reads:  Make reads from mapping to be reassembled
-* assemble:   Run assembly using reads from bam2reads
-* merge:      Merge original assembly and new assembly made by assemble
-* clean:      Remove small and completely contained contigs from assembly
-* fixstart:   Change start position of circular sequences
-* minimus2:   Run the minimus2 based circularisation pipeline
-* get_dnaa:   Download file of dnaA genes
-* progcheck:  Checks dependencies are installed
-* version:    Print version and exit
+* [[all|Task:-all]]:        run mapreads, bam2reads, assemble, merge, clean, fixstart
+* [[mapreads|Task:-mapreads]]:   map reads to assembly
+* [[bam2reads|Task:-bam2reads]]:  make reads from mapping to be reassembled
+* [[assemble|Task:-assemble]]:   run assembly using reads from bam2reads
+* [[merge|Task:-merge]]:      merge original assembly and new assembly made by assemble
+* [[clean|Task:-clean]]: remove small and completely contained contigs from assembly
+* [[fixstart|Task:-fixstart]]:   change start position of circular sequences
+* [[minimus2|Task:-minimus2]]:   run the minimus2 based circularisation pipeline
+* [[get_dnaa|Task:-get_dnaa]]:   download file of dnaA genes
+* progcheck:  checks dependencies are installed
+* version:    print version and exit
 
 
