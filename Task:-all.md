@@ -1,0 +1,45 @@
+# Task: all
+
+This task runs the complete Circlator pipeline. To get going quickly, read the [[brief instructions|Brief-instructions]].
+
+## Usage and options
+
+The general usage is
+
+    circlator all [options] <assembly.fasta> <reads.fasta> <output directory>
+
+This runs the tasks: progcheck, mapreads, bam2reads, assemble, merge, clean, fixstart.
+Options to the individual tasks can be changed. Run
+
+    circlator all --help
+
+to see all the options. Please see each individual task page for a description of each the options.
+
+## Output files
+
+### `00.*` - check input assembly
+First, a copy of the input assembly is taken, with names editied so that everything after the first whitespace is removed. If this leads to non-unique names then Circlator will stop with an error, and list the offending contig names. If successful, the new file is called `00.input_assembly.fasta` and is indexed with `samtools faidx` to make the file `00.input_assembly.fasta.fai`.
+
+### `01.mapreads.*` - map reads to assembly
+These files are the output of running `circlator mapreads`.
+See the [[mapreads|Task:-mapreads]] page for more information.
+
+### `02.bam2reads` - extract reads for reassembly
+These files are the output of running `circlator bam2reads`.
+See the [[bam2reads|Task:-bam2reads]] page for more information.
+
+### `03.assembly` - assembly of extracted reads
+The directory `03.assembly` is the output of running `circlator assemble`.
+See the [[assemble|Task:-assemble]] page for more information.
+
+### `04.merge.*` - merge and circularize
+These files are the output of running `circlator merge`.
+See the [[merge|Task:-merge]] page for more information.
+
+### `05.clean.*` - clean contigs
+These files are the output of running `circlator clean`.
+See the [[clean|Task:-clean]] page for more information.
+
+### `06.fixstart.*` - fix contig start positions
+These files are the output of running `circlator fixstart`.
+See the [[fixstart|Task:-fixstart]] page for more information.
