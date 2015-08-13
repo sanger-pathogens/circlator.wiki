@@ -1,7 +1,7 @@
 # Task: merge
 
-This merges overlapping contigs, then identifies circular sequences.
-Each circular sequence is arranged so that the base following the final base is the first base.
+This iteratively merges overlapping contigs, then when no more merges can be made, it identifies circular sequences.
+Each circular sequence is arranged so that the base following the final base is the first base. Note that iterative merging is only performed if the option `--reads` is used.
 
 ## Usage and options
 
@@ -9,4 +9,35 @@ The general usage is
 
     circlator merge [options] <original_assembly.fasta> <new_assembly.fasta> <outprefix>
 
-[remaining description under construction]
+There are the folowing options:
+
+* `--diagdiff INT`: nucmer diagdiff option. Default: 25.
+* `--min_id FLOAT`: nucmer minimum percent identity. Default: 95.
+* `--min_length INT`: minimum length of hit for nucmer to report. Default: 500.
+* `--min_length_merge INT`: minimum length of nucmer hit to use when merging. Default: 4000.
+* `--breaklen INT`: breaklen option used by nucmer. Default: 500.
+* `--min_spades_circ_pc FLOAT`: minimum percent of contigs needed to be covered by nucmer
+  hits to spades circular contigs. Default: 95.
+* `--ref_end INT`: maximum distance allowed between nucmer hit and end of
+  input assembly contig. Default: 15000.
+* `--reassemble_end INT`:  max distance allowed between nucmer hit and end of
+  reassembly contig. Default: 1000.
+* `--threads INT`: number of threads for remapping/assembly (only applies
+  if `--reads` is used). Default: 1
+* `--reads FILENAME`: FASTA file of corrected reads that made the new
+  assembly. Using this triggers iterative contig pair merging.
+*  `--verbose`. Be verbose
+
+## Output files
+
+The final output contigs are written to `outprefix.fasta` and the log file `outprefix.circularise.log` has notes on each contig. An example with all the possibilities is:
+
+    [merge circularised] #Contig repetitive_deleted circl_using_nucmer circl_using_spades circularised
+    [merge circularised] contig1 0                  0                  0                  0
+    [merge circularised] contig2 0                  0                  1                  1
+    [merge circularised] contig3 0                  0                  1                  1
+    [merge circularised] contig4 1                  0                  0                  0
+
+In this example, contig1 was not changed. Contig2 was circularized using matches at its ends to a contig in the reassembly of reads that mapped to contig ends. Contig3 was circularized because it matched a contig, say spades_contig2, in the reassembly that SPAdes identified as circular. Contig4 was removed because it also matched spades_contig2, so was identified as a redundant contig.
+
+Intermediate files are also kept from the iterations of contig merging. These files are called `outprefix.merge.iter.*`.
