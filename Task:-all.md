@@ -18,7 +18,7 @@ to see all the options. Please see each individual task page for a description o
 ## Output files
 
 ### `00.*` - check input assembly
-First, a copy of the input assembly is taken, with names editied so that everything after the first whitespace is removed. If this leads to non-unique names then Circlator will stop with an error, and list the offending contig names. If successful, the new file is called `00.input_assembly.fasta` and is indexed with `samtools faidx` to make the file `00.input_assembly.fasta.fai`.
+First, a copy of the input assembly is taken, with names edited so that everything after the first whitespace is removed. If this leads to non-unique names then Circlator will stop with an error, and list the offending contig names. If successful, the new file is called `00.input_assembly.fasta` and is indexed with `samtools faidx` to make the file `00.input_assembly.fasta.fai`.
 
 ### `01.mapreads.*` - map reads to assembly
 These files are the output of running `circlator mapreads`.
