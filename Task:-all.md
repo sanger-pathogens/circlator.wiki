@@ -40,6 +40,16 @@ See the [[merge|Task:-merge]] page for more information.
 These files are the output of running `circlator clean`.
 See the [[clean|Task:-clean]] page for more information.
 
+The exception is `05.clean.contigs_to_keep`, which is a file of the names of contigs
+that were identified as circular when running the task merge. This is used
+as input to the clean stage using the option `--keep 05.clean.contigs_to_keep`, so
+that these contigs will not be removed from the assembly.
+
 ### `06.fixstart.*` - fix contig start positions
 These files are the output of running `circlator fixstart`.
 See the [[fixstart|Task:-fixstart]] page for more information.
+
+The exception is the file `06.fixstart.contigs_to_not_change` of names of contigs
+that were not identified as circular when the merge stage was run. This is used as
+input to the fixstart stage using the option `--ignore 06.fixstart.contigs_to_not_change`,
+so that these contigs do not have their start positions changed.
