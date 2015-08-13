@@ -25,7 +25,7 @@ The installation installs a single script called `circlator`, which can be used 
 * [[fixstart|Task:-fixstart]]:   change start position of circular sequences
 * [[minimus2|Minimus2-circularization-pipeline]]:   run the minimus2-based circularisation pipeline
 * [[get_dnaa|Task:-get_dnaa]]:   download file of dnaA genes
-* progcheck:  checks dependencies are installed
+* [[progcheck|Task:-progcheck]]:  checks dependencies are installed
 * version:    print version and exit
 
 
