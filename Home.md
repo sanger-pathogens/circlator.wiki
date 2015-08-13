@@ -16,7 +16,7 @@ Please see the [Circlator website](http://sanger-pathogens.github.io/circlator/)
 For the impatient, read the [[brief instructions|Brief-instructions]].
 
 The installation installs a single script called `circlator`, which can be used to run several tasks. Run `circlator` with no options to list all the available tasks. The tasks are:
-* [[all|Task:-all]]:        run mapreads, bam2reads, assemble, merge, clean, fixstart
+* [[all|Task:-all]]:        run progcheck, mapreads, bam2reads, assemble, merge, clean, fixstart
 * [[mapreads|Task:-mapreads]]:   map reads to assembly
 * [[bam2reads|Task:-bam2reads]]:  make reads from mapping to be reassembled
 * [[assemble|Task:-assemble]]:   run assembly using reads from bam2reads
