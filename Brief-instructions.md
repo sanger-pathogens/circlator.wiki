@@ -8,7 +8,7 @@ Circlator requires corrected reads in FASTA or FASTQ format (which can be gzippe
 
 ### PacBio data
 
-Given an assembly `assembly.fasta` in FASTA format and corrected PAcBio reads `reads.fastq` in FASTQ format, run
+Given an assembly `assembly.fasta` in FASTA format and corrected PacBio reads `reads.fastq` in FASTQ format, run
 
     circlator all assembly.fasta reads.fastq output_directory
 
