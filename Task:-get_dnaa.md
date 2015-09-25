@@ -1,6 +1,6 @@
 # Task: get_dnaa
 
-This downloads a set of genes from uniprot, by default seraching for dnaA genes. It filters by checking for dnaA (or any other regex supplid by the user) in the name, for sequence length, and only takes one sequence per species. The remaining amino acid sequences are reverse translated into nucleotide sequences (so that they can be used with promer when running [[fixstart|Task:-fixstart]]). This generates the default set of dnaA genes used by Circlator.
+This downloads a set of genes from uniprot, by default searching for dnaA genes. It filters by checking for dnaA (or any other regex supplid by the user) in the name, for sequence length, and only takes one sequence per species. The remaining amino acid sequences are reverse translated into nucleotide sequences (so that they can be used with promer when running [[fixstart|Task:-fixstart]]). This generates the default set of dnaA genes used by Circlator.
 
 ## Usage and options
 
