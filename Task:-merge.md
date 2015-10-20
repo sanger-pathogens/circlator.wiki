@@ -18,6 +18,11 @@ There are the folowing options:
 * `--breaklen INT`: breaklen option used by nucmer. Default: 500.
 * `--min_spades_circ_pc FLOAT`: minimum percent of contigs needed to be covered by nucmer
   hits to spades circular contigs. Default: 95.
+* `--spades_k k1,k2,k3,...`: Comma separated list of kmers to use when running
+  SPAdes. Max kmer is 127 and each kmer should be an odd
+  integer. Default: 127,117,107,97,87,77.
+* `--spades_use_first`: Use the first successful SPAdes assembly. Default is
+  to try all kmers and use the assembly with the largest N50.
 * `--ref_end INT`: maximum distance allowed between nucmer hit and end of
   input assembly contig. Default: 15000.
 * `--reassemble_end INT`:  max distance allowed between nucmer hit and end of
