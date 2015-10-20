@@ -15,6 +15,10 @@ Options to the individual tasks can be changed. Run
 
 to see all the options. Please see each individual task page for a description of each the options.
 
+### A note on option names
+
+Each task has its own options, for example, the kmers used when assembling with SPAdes can be changed when running the `assemble` task using the option `--spades_k` 99. But, most task options can also be changed when running the whole Circlator pipeline with one call. The corresponding option when running the entire pipeline is `--assemble_spades_k`, ie it has the same name, but with `assemble_` prepended. All other options (where applicable) are named in a similar manner.
+
 ## Output files
 
 ### `00.*` - check input assembly
