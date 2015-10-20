@@ -22,7 +22,8 @@ Ideally, the output will look something like this:
 
 Otherwise, there will be error messages. For example:
 
-    Version of bwa too low. I found 0.6.2, but must be at least 0.7.12
+    Version of bwa too low. I found 0.6.2, but must be at least 0.7.12. Found here:
+    /bin/bwa
     Using nucmer version 3.1 as /bin/nucmer
     Using prodigal version 2.60 as /bin/prodigal
     Using samtools version 0.1.19 as /bin/samtools
