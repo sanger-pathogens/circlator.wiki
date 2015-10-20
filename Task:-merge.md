@@ -35,7 +35,29 @@ There are the folowing options:
 
 ## Output files
 
-The final output contigs are written to `outprefix.fasta` and the log file `outprefix.circularise.log` has notes on each contig. An example with all the possibilities is:
+The final output contigs are written to `outprefix.fasta`. There are four log files written, described below. 
+Intermediate files are also kept from the iterations of contig merging. These files are called `outprefix.merge.iter.*`.
+
+### Merging log files
+If the option `--reads` is used (or `--no_pair_merge` is not used when running `circlator all`), then contigs are iteratively merged in pairs using local assemblies. This stage makes two log files. The file `outprefix.merge.log` summarizes the contig merging. For example:
+
+    [merge contig_merge] #new_name               previous_contig1 previous_contig2
+    [merge contig_merge] contig1.contig2         contig1          contig2
+    [merge contig_merge] contig1.contig2.contig3 contig1.contig2  contig3
+    [merge contig_merge] contig10.contig20       contig10         contig20
+
+In this example, contig1 and contig2 were merged, then in a later iteration, the merged contig
+contig1.contig2 was merged with contig3 to make a new contig called contig1.contig2.contig3.
+Also, contig10 and contig20 were merged.
+
+The second log file `outprefix.merge.iterations.log` contains verbose details of nucmer matches between
+the input assembly contigs and the reassembled contigs made by SPAdes.
+At each iteration, it reports which nucmer matches were considered when merging contig pairs,
+and whether or not (and why) those nucmer matches were accepted or rejected for merging.
+
+
+### Circularization log files
+The file `outprefix.circularise.log` summarizes whether or not, and why, each contig was circularized. An example with all the possibilities is:
 
     [merge circularised] #Contig repetitive_deleted circl_using_nucmer circl_using_spades circularised
     [merge circularised] contig1 0                  0                  0                  0
@@ -45,4 +67,6 @@ The final output contigs are written to `outprefix.fasta` and the log file `outp
 
 In this example, contig1 was not changed. Contig2 was circularized using matches at its ends to a contig in the reassembly of reads that mapped to contig ends. Contig3 was circularized because it matched a contig, say spades_contig2, in the reassembly that SPAdes identified as circular. Contig4 was removed because it also matched spades_contig2, so was identified as a redundant contig.
 
-Intermediate files are also kept from the iterations of contig merging. These files are called `outprefix.merge.iter.*`.
+A second log file, called `outprefix.circularise_details.log`, has details of the potential nucmer matches considered during
+circularization. It shows which matches were accepted or rejected and the reasons why.
+
