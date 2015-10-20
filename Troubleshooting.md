@@ -117,14 +117,22 @@ Note that there could be a longer hit to elswehere, and the orientation is bad, 
 
 It is usually easiest to visualise the results in ACT, in addition to using the information in
 the log file. If what looks like a plausible merge was missed by Circlator, then the reason
-should be clear when using ACT. For example, the two ACT screenshots below (to be added) show 
+should be clear when using ACT. For example, the two ACT screenshots below show 
 a failed contig merge. SPAdes did not produce a contig that spanned the
-ends of unitig_2 and unitig_7, with them assembled into separate contigs.
+ends of unitig_1 and unitig_7, with them assembled into separate contigs.
+
+[[images/troubleshooting_merge_bad_left.png]] [[images/troubleshooting_merge_bad_right.png]]
 
 However, decreasing the value of `--b2r_length_cutoff` resulted in a more contiguous assembly
-(ACT screenshots to be added), so that the SPAdes contig NODE_2 (in dark brown at the top) can be used to
-merge the input assembly contigs unitig_2 and unitig_7 (in light brown at the bottom).
+(see ACT screenshots below),
+so that the SPAdes contig NODE_2 (in dark brown at the top) can be used to
+merge the input assembly contigs unitig_1 and unitig_7 (in light brown at the bottom).
 
+[[images/troubleshooting_merge_ok_left.png]] [[images/troubleshooting_merge_ok_right.png]]
+
+If the merge failed because the nucmer matches were too far from the contig ends, then
+this would also be clear in ACT. In which case, increasing one (or both) of the options
+`--merge_reassemble_end` and `--merge_ref_end` would fix the problem.
 
 ***
 
