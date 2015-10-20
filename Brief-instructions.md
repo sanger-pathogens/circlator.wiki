@@ -6,15 +6,17 @@ Although Circlator is modular, the most common way to use Circlator is to run th
 
 Circlator requires corrected reads in FASTA or FASTQ format (which can be gzipped) and an assembly in FASTA format. Common long read assemblers output the required files, as listed [[here|Input-files-for-circlator]].
 
+### Output files
+
+The pipeline is finished when the file `06.fixstart.ALL_FINISHED` is written. The final output FASTA file of the new
+assembly is called `06.fixstart.fasta`. All intermediate files from each stage of the pipeline are also kept in the
+output directory.
+
 ### PacBio data
 
 Given an assembly `assembly.fasta` in FASTA format and corrected PacBio reads `reads.fastq` in FASTQ format, run
 
     circlator all assembly.fasta reads.fastq output_directory
-
-and the results will be written to the directory (which must not already exist) `output_directory`. The final circularized FASTA file is called
-
-    06.fixstart.fasta
 
 ### Nanopore data
 
