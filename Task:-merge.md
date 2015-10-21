@@ -51,7 +51,8 @@ contig1.contig2 was merged with contig3 to make a new contig called contig1.cont
 Also, contig10 and contig20 were merged.
 
 The second log file `outprefix.merge.iterations.log` contains verbose details of nucmer matches between
-the input assembly contigs and the reassembled contigs made by SPAdes.
+the input assembly contigs and the reassembled contigs made by SPAdes. It is
+described in the [[troubleshooting|Troubleshooting]] section.
 At each iteration, it reports which nucmer matches were considered when merging contig pairs,
 and whether or not (and why) those nucmer matches were accepted or rejected for merging.
 
@@ -67,6 +68,6 @@ The file `outprefix.circularise.log` summarizes whether or not, and why, each co
 
 In this example, contig1 was not changed. Contig2 was circularized using matches at its ends to a contig in the reassembly of reads that mapped to contig ends. Contig3 was circularized because it matched a contig, say spades_contig2, in the reassembly that SPAdes identified as circular. Contig4 was removed because it also matched spades_contig2, so was identified as a redundant contig.
 
-A second log file, called `outprefix.circularise_details.log`, has details of the potential nucmer matches considered during
+A second log file, called `outprefix.circularise_details.log` and described in the [[troubleshooting|Troubleshooting]] section, has details of the potential nucmer matches considered during
 circularization. It shows which matches were accepted or rejected and the reasons why.
 
