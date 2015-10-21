@@ -208,6 +208,7 @@ Continuing the example from above, the output for unitig_4 looks as follows:
 
     [merge circularise_details]     unitig_4 Trying to circularize. Has nucmer hits to check...
     [merge circularise_details]     unitig_4 Checking hit:   1       28924   59443   88367   28924   28925   99.97   96564   88367   1       unitig_4 NODE_2_length_88367_cov_17.6052_ID_1473
+    [merge circularise_details]     unitig_4         Not using hit to call as circular (hit too short)
 
 
 then several similar lines, all rejecting the nucmer matches to the circular SPAdes contig NODE_2.
