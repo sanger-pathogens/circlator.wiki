@@ -10,7 +10,8 @@ Circlator requires corrected reads in FASTA or FASTQ format (which can be gzippe
 
 The pipeline is finished when the file `06.fixstart.ALL_FINISHED` is written. The final output FASTA file of the new
 assembly is called `06.fixstart.fasta`. All intermediate files from each stage of the pipeline are also kept in the
-output directory.
+output directory. If you want to know why Circlator did not circularize a contig that it should have, please
+read the [[troubleshooting|Troubleshooting]] section.
 
 ### PacBio data
 
