@@ -15,6 +15,9 @@ Please see the [Circlator website](http://sanger-pathogens.github.io/circlator/)
 
 For the impatient, read the [[brief instructions|Brief-instructions]].
 
+To understand the detailed log files to find out why contigs were or were not circularized, read
+the [[troubleshooting|Troubleshooting]] section.
+
 The installation installs a single script called `circlator`, which can be used to run several tasks. Run `circlator` with no options to list all the available tasks. The tasks are:
 * [[all|Task:-all]]: this runs the complete Circlator pipeline. Specifically, it runs progcheck, mapreads, bam2reads, assemble, merge, clean, fixstart
 * [[mapreads|Task:-mapreads]]:   map reads to assembly
