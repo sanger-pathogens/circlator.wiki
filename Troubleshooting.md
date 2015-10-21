@@ -1,5 +1,3 @@
-WARNING: this page is under construction...
-
 # Troubleshooting
 
 Sometimes, Circlator may not work as expected with the default settings, and miss some
