@@ -39,10 +39,11 @@ filename has a different prefix if you ran `circlator merge`). There are two thi
 you can do to check what happened, and why merges were made or missed:
 
 1. Check in the details of `04.merge.merge.iterations.log`.
-2. Use ACT [ACT (Artemis Comparison Tool)](https://www.sanger.ac.uk/resources/software/act/) to compare
+2. Use [ACT (Artemis Comparison Tool)](https://www.sanger.ac.uk/resources/software/act/) to compare
    the current state of the assembly against the SPAdes reassembled contigs. At each iteration,
    Circlator writes a script that will open ACT showing the comparison of the assemblies relevant
-   to that iteration.
+   to that iteration. When ACT starts, if the "Indexed FASTA Found" message appears, choose
+   "Concatenate Sequences", not "Use index".
 
 The first two lines of each iteration detail the file of nucmer matches being used, and how to view
 it in ACT. For example, iteration 1 will look like this in the log file:
