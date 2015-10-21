@@ -140,4 +140,126 @@ this would also be clear in ACT. In which case, increasing one (or both) of the 
 
 # Contig Circularization
 
-To be completed ...
+Circlator writes a verbose log file containing details of the
+circularization process.
+This file is called `04.merge.circularise_details.log`
+(if you ran `circlator all`, otherwise the
+filename has a different prefix if you ran `circlator merge`).
+Similarly to the merge stage, this file can be used in conjunction
+with ACT to find out why circularizations were or were not made.
+The script to run ACT is called
+
+    04.merge.circularise.start_act.sh
+
+(it will have a different prefix if `circlator merge` was used
+instead of `circlator all`).
+
+
+## Potential pairs of nucmer matches
+
+First, Circlator checks each input assembly contig for a pair of nucmer
+matches to a SPAdes reassembly contig, that can be used for circularization.
+The first section of the log file shows the details of this process. For example:
+
+    [merge circularise_details]     unitig_0 Checking 0 nucmer hits
+    [merge circularise_details]     unitig_1 Checking 3 nucmer hits
+    [merge circularise_details]     unitig_1 potential pair of nucmer hits for circularization:
+    [merge circularise_details]     unitig_1         1       50000   42532   92375   50000   49844   99.67   5323329 92375   1       unitig_1 NODE_1_length_92375_cov_16.2004_ID_1471
+    [merge circularise_details]     unitig_1         5286971 5323329 15341   51485   36359   36145   99.38   5323329 92375   1       unitig_1 NODE_1_length_92375_cov_16.2004_ID_1471
+    [merge circularise_details]     unitig_1 cannot use this pair because positions/orientations of matches no good
+    [merge circularise_details]     unitig_2 Checking 1 nucmer hits
+    [merge circularise_details]     unitig_3 Checking 1 nucmer hits
+    [merge circularise_details]     unitig_4 Checking 2 nucmer hits
+    [merge circularise_details]     unitig_4 potential pair of nucmer hits for circularization:
+    [merge circularise_details]     unitig_4         1       28924   59443   88367   28924   28925   99.97   96564   88367   1       unitig_4 NODE_2_length_88367_cov_17.6052_ID_1473
+    [merge circularise_details]     unitig_4         28221   96564   1       68346   68344   68346   99.98   96564   88367   1       unitig_4 NODE_2_length_88367_cov_17.6052_ID_1473
+    [merge circularise_details]     unitig_4 can use this pair of hits
+
+
+In this example:
+
+* unitig_0 had no nucmer matches, so cannot be circularized using pairs of matches
+* unitig_1 had a pair of nucmer matches with positions that looked OK in 
+  the input contig unitig_1. However, the matches were rejected due to
+  their positions and/or orientations in the reassembled contig (NODE_1).
+* unitig_2 and unitig_3 had one match each, so cannot be circularized using pairs of matches
+* unitig_4 has a pair of matches to NODE_2, which can be used to circularize unitig_4.
+
+The above report only includes matches that are longer than the minimum length cutoff,
+defined by `--merge_min_length_merge`, which is 4000 by default.
+
+## Circular SPAdes contigs
+
+Next, Circlator checks for any reassembly SPAdes contigs that SPAdes called as
+circular. This is reported in a line in the log file, like this:
+
+    [merge circularise_details]     SPAdes reassembly contigs that are circular: NODE_2_length_88367_cov_17.6052_ID_1473,NODE_4_length_267_cov_1.07333_ID_1477
+
+In this example, NODE_2 and NODE_4 are circular.
+
+
+## Circularization
+
+Finally, Circlator tries to circularize each of the input contigs in turn.
+The results are reported in the log file. For each input contig, Circlator
+tries to use a match to a SPAdes circular contig. If this is not possible, then
+it will use a suitable pair of nucmer matches (reported earlier), if such
+a pair was found.
+
+Continuing the example from above, the output for unitig_4 looks as follows:
+
+    [merge circularise_details]     unitig_4 Trying to circularize. Has nucmer hits to check...
+    [merge circularise_details]     unitig_4 Checking hit:   1       28924   59443   88367   28924   28925   99.97   96564   88367   1       unitig_4 NODE_2_length_88367_cov_17.6052_ID_1473
+
+
+then several similar lines, all rejecting the nucmer matches to the circular SPAdes contig NODE_2.
+No suitable match is found to any circular SPAdes contigs, so the pair of matches reported
+earlier is used to circularize unitig_4:
+
+    [merge circularise_details]     unitig_4 No suitable matches to SPAdes circular contigs
+    [merge circularise_details]     unitig_4 Could not circularize using matches to SPAdes circular contigs
+    [merge circularise_details]     unitig_4 Circularizing using this pair of nucmer matches to SPAdes contig:
+    [merge circularise_details]     unitig_4         1       28924   59443   88367   28924   28925   99.97   96564   88367   1       unitig_4 NODE_2_length_88367_cov_17.6052_ID_1473
+    [merge circularise_details]     unitig_4         28221   96564   1       68346   68344   68346   99.98   96564   88367   1       unitig_4 NODE_2_length_88367_cov_17.6052_ID_1473
+    [merge circularise_details]     unitig_4 Circularized: yes
+
+
+However, unitig_0 could not be circularized:
+
+    [merge circularise_details]     unitig_0 Trying to circularize. Has nucmer hits to check...
+    [merge circularise_details]     unitig_0 Checking hit:   15103   16439   85426   86762   1337    1337    100.00  27823   88367   1       unitig_0 NODE_2_length_88367_cov_17.6052_ID_1473
+    [merge circularise_details]     unitig_0         Not using hit to call as circular (hit too short)
+    [merge circularise_details]     unitig_0 No suitable matches to SPAdes circular contigs
+    [merge circularise_details]     unitig_0 Could not circularize using matches to SPAdes circular contigs
+    [merge circularise_details]     unitig_0 Cannot circularize: no suitable nucmer hits
+    [merge circularise_details]     unitig_0 Circularized: no
+
+Note that there is a nucmer match to be checked, despite 0 hits reported earlier, because the
+earlier report only includes matches above a minimum length (default 4000bp).
+In this part of the pipeline, all
+matches are considered (so as not to exclude plasmids shorter than 4000bp)
+
+Finally, here is an example where a SPAdes circular contig (NODE_9)
+is used to circularize an input contig (unitig_6). In this case,
+unitig_6 is multiple tandem copies of a plasmid, which SPAdes correctly
+assembled into one copy (NODE_9). This is the situation viewed in ACT:
+
+[[images/troubleshooting_plasmid_example.png]]
+
+The report in the log file begins like this:
+
+    [merge circularise_details]     unitig_6 Trying to circularize. Has nucmer hits to check...
+    [merge circularise_details]     unitig_6 Checking hit:   1       4528    4527    1       4528    4527    99.98   18939   4556    1       unitig_6 NODE_9_length_4556_cov_19.9306_ID_2485
+    [merge circularise_details]     unitig_6         Hit is long enough. Percent of contig covered by hit is 99.36347673397718
+
+unitig_6 has a match to NODE_9 that covers 99.36 percent
+of NODE_9 (4527 of 4556 bp). Next, Circlator checks if enough of unitig_6 is covered
+by one or more nucmer matches to NODE_9:
+
+    [merge circularise_details]     unitig_6         reference bases covered by spades contig:(0,18938)
+    [merge circularise_details]     unitig_6            ... which is 100.0 percent of 18939 bases
+    [merge circularise_details]     unitig_6         Using hit to call as circular (enough bases covered)
+    [merge circularise_details]     unitig_6 Circularized using matches to SPAdes circular contigs
+    [merge circularise_details]     unitig_6 Circularized: yes
+
+and we see that unitig_6 was circularized.
