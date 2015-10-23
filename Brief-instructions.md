@@ -28,6 +28,12 @@ nanopore reads because the defaults assume PacBio data. Run it like this:
 
 if you have corrected nanopore reads instead of corrected PacBio reads.
 
+### Contig merging
+
+By default, Circlator will merge pairs of contigs, if there is an unambiguous join evident from the SPAdes reassembly of the reads. This stage can be disabled using the option `--no_pair_merge`, for example the PacBio example above would become:
+
+    circlator all --no_pair_merge assembly.fasta reads output_directory
+
 ### Polishing
 
 We recommend that the output assembly is polished using [Quiver](https://github.com/PacificBiosciences/GenomicConsensus/blob/master/doc/HowToQuiver.rst), or [Nanopolish](https://github.com/jts/nanopolish).
