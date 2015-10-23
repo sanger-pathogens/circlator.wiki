@@ -15,7 +15,7 @@ All reads mapped to contigs no longer than `X` are used for reassembly. For cont
 longer than `X`, the reads mapped within `X/2` of the contig's ends are used for
 reassembly. A larger value of `X` means that more sequence is reassembled, which increases
 the chances of unique sequence in the reassembly (particularly if the input contigs
-end in repeats). However, a making `X` very large means that a large proportion of the 
+end in repeats). However, making `X` very large means that a large proportion of the 
 genome is being reassembled, which could result in a longer run time and more assembly
 errors. Typically, `X` should be set to at least twice the read length. Relatively small
 values of `X` can result in SPAdes failing to produce an assembly.
