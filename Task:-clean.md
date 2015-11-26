@@ -31,6 +31,6 @@ The final cleaned FASTA file is called `outprefix.fasta` and logging information
     [clean] contig3 small_removed
     [clean] contig4 contained in contig2
 
-In this exmaple, contig1 was kept becuase it was specified in the file given by `--keep`. Contig2 was not contained in any other contigs, so was kept. Contig3 was too short and therefore removed. Contig4 was removed because it was contained in contig2.
+In this example, contig1 was kept becuase it was specified in the file given by `--keep`. Contig2 was not contained in any other contigs, so was kept. Contig3 was too short and therefore removed. Contig4 was removed because it was contained in contig2.
 
 The other files are intermediate files made as part of the cleaning process. First, small contigs are removed and the remaining contigs are written to `outprefix.remove_small.fa`. The nucmer show-coords output of running nucmer on this file against itself is `outprefix.coords`. 
