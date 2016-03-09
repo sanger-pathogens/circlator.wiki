@@ -19,6 +19,8 @@ There are the folowing options:
   integer. Default: 127,117,107,97,87,77.
 * `--spades_use_first`: Use the first successful SPAdes assembly. Default is
   to try all kmers and use the assembly with the largest N50.
+* `--not_careful`: Do not use the --careful option with SPAdes (used by default)
+* `--not_only_assembler`: Do not use the --assemble-only option with SPAdes (used by default)
 
 ## Output files
 
