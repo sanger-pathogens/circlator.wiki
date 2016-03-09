@@ -9,7 +9,7 @@ The general usage is
 
     circlator merge [options] <original_assembly.fasta> <new_assembly.fasta> <outprefix>
 
-There are the folowing options:
+There are the following options:
 
 * `--diagdiff INT`: nucmer diagdiff option. Default: 25.
 * `--min_id FLOAT`: nucmer minimum percent identity. Default: 95.
@@ -23,6 +23,8 @@ There are the folowing options:
   integer. Default: 127,117,107,97,87,77.
 * `--spades_use_first`: Use the first successful SPAdes assembly. Default is
   to try all kmers and use the assembly with the largest N50.
+* `--assemble_not_careful`: Do not use the --careful option with SPAdes (used by default)
+* `--assemble_not_only_assembler`: Do not use the --assemble-only option with SPAdes (used by default)
 * `--ref_end INT`: maximum distance allowed between nucmer hit and end of
   input assembly contig. Default: 15000.
 * `--reassemble_end INT`:  max distance allowed between nucmer hit and end of
