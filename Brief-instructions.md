@@ -13,6 +13,20 @@ assembly is called `06.fixstart.fasta`. All intermediate files from each stage o
 output directory. If you want to know why Circlator did not circularize a contig that it should have, please
 read the [[troubleshooting|Troubleshooting]] section.
 
+#### Circularization log files
+The file `outprefix.circularise.log` summarizes whether or not, and why, each contig was circularized. An example with all the possibilities is:
+
+    [merge circularised] #Contig repetitive_deleted circl_using_nucmer circl_using_spades circularised
+    [merge circularised] contig1 0                  0                  0                  0
+    [merge circularised] contig2 0                  0                  1                  1
+    [merge circularised] contig3 0                  0                  1                  1
+    [merge circularised] contig4 1                  0                  0                  0
+
+In this example, contig1 was not changed. Contig2 was circularized using matches at its ends to a contig in the reassembly of reads that mapped to contig ends. Contig3 was circularized because it matched a contig, say spades_contig2, in the reassembly that SPAdes identified as circular. Contig4 was removed because it also matched spades_contig2, so was identified as a redundant contig.
+
+A second log file, called `outprefix.circularise_details.log` and described in the [[troubleshooting|Troubleshooting]] section, has details of the potential nucmer matches considered during
+circularization. It shows which matches were accepted or rejected and the reasons why.
+
 ### PacBio data
 
 Given an assembly `assembly.fasta` in FASTA format and corrected PacBio reads in a file called `reads`, run
