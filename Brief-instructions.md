@@ -22,6 +22,12 @@ Given an assembly `assembly.fasta` in FASTA format and corrected PacBio reads in
 
     circlator all assembly.fasta reads output_directory
 
+### Use Canu instead of SPAdes
+
+By default, SPAdes is used for reassemblies of contig ends. Canu can be used instead, which may give better results.
+
+    circlator all --assembler canu assembly.fasta reads output_directory
+
 ### Nanopore data
 
 Currently, nanopore data is of worse quality than PacBio. The parameters must be relaxed a little to use
